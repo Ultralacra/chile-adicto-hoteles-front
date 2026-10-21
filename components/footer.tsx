@@ -135,7 +135,7 @@ export function Footer({ activeCategory = "todos" }: FooterProps) {
     const normalizedSlug = normalizeSlug(slug);
     if (normalizedSlug === "todos") return "/";
     if (normalizedSlug === "nosotros") return "/nosotros";
-    if (normalizedSlug === "guia-impresa") return "/CHAH-2025-baja.pdf";
+    if (normalizedSlug === "guia-impresa") return "https://mediumorchid-pig-468212.hostingersite.com/wp-content/uploads/2026/10/SUBIR-guia-2026-27-baja.pdf";
     if (normalizedSlug === "bases-legales") return "/bases-legales";
     const prettySlugs = new Set([
       "iconos",
