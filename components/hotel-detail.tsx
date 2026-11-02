@@ -659,7 +659,7 @@ export function HotelDetail({
                     {t("DATOS ÚTILES", "USEFUL INFORMATION")}
                   </h3>
                   <div
-                    className="prose prose-sm md:prose-base max-w-none font-neutra text-black text-[15px] leading-[22px] [&_*]:text-[15px] [&_strong]:font-[700] [&_em]:italic [&_a]:text-[var(--color-brand-red)] [&_a]:no-underline hover:[&_a]:underline"
+                    className="prose prose-sm md:prose-base max-w-none font-neutra text-black text-[15px] leading-[22px] [&_strong]:font-[700] [&_em]:italic [&_a]:text-[var(--color-brand-red)] [&_a]:no-underline hover:[&_a]:underline"
                     dangerouslySetInnerHTML={{ __html: infoHtmlNewSanitized }}
                   />
                 </>
@@ -669,7 +669,7 @@ export function HotelDetail({
                     {t("DATOS ÚTILES", "USEFUL INFORMATION")}
                   </h3>
                   <div
-                    className="prose prose-sm md:prose-base max-w-none font-neutra text-black text-[15px] leading-[22px] [&_*]:text-[15px] [&_strong]:font-[700] [&_em]:italic [&_a]:text-[var(--color-brand-red)] [&_a]:no-underline hover:[&_a]:underline"
+                    className="prose prose-sm md:prose-base max-w-none font-neutra text-black text-[15px] leading-[22px] [&_strong]:font-[700] [&_em]:italic [&_a]:text-[var(--color-brand-red)] [&_a]:no-underline hover:[&_a]:underline"
                     dangerouslySetInnerHTML={{
                       __html: infoHtmlLegacySanitized,
                     }}
