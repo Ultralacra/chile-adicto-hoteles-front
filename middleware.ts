@@ -34,13 +34,6 @@ export function middleware(request: NextRequest) {
 
 // Configure which routes should be processed by this middleware
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    '/((?!_next/static|_next/image|favicon.ico).*)',
-  ],
+  // Solo las rutas de API leen x-site-id; las páginas detectan el sitio en el cliente.
+  matcher: ['/api/:path*', '/cms-api/:path*'],
 };
