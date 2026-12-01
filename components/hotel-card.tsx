@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { CardImage } from "@/components/card-image";
 import { ReactNode, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -61,10 +61,9 @@ export function HotelCard({
         {hasCarousel ? (
           <CardCarousel images={allImages} alt={name} />
         ) : (
-          <Image
+          <CardImage
             src={getStorageImageUrl(allImages[0], 1200) || "/placeholder.svg"}
             alt={name}
-            fill
             sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -106,6 +105,8 @@ export function HotelCard({
                 <img
                   src="/favicon.svg"
                   alt="icon"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     width: voteIconSize === "large" ? 49 : 41,
                     height: voteIconSize === "large" ? 60 : 50,
@@ -186,10 +187,9 @@ function CardCarousel({ images, alt }: { images: string[]; alt: string }) {
         <div className="flex h-full">
           {images.map((src, idx) => (
             <div key={idx} className="relative min-w-full h-full flex-shrink-0">
-              <Image
+              <CardImage
                 src={getStorageImageUrl(src, 1200) || "/placeholder.svg"}
                 alt={`${alt} ${idx + 1}`}
-                fill
                 sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                 draggable={false}

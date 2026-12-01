@@ -70,6 +70,10 @@ function WinnerRank({ rank }: { rank: number }) {
     <img
       src={`/banner-resultados/CORAZONES/corazon_${rankNumber}.webp`}
       alt={`Puesto ${rank}`}
+      loading="lazy"
+      decoding="async"
+      width={60}
+      height={72}
       className="h-[72px] w-[60px] object-contain"
     />
   );

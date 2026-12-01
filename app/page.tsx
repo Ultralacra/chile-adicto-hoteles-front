@@ -72,7 +72,7 @@ export default function Page() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    fetchWithSite("/api/posts")
+    fetchWithSite("/api/posts?view=card")
       .then((r) => (r.ok ? r.json() : []))
       .then((rows) => {
         if (cancelled) return;

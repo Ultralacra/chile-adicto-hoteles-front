@@ -128,6 +128,53 @@ function mapRowToLegacy(row: any) {
   };
 }
 
+// Mismo umbral que buildCardExcerpt (lib/utils.ts): basta con los párrafos que lo alcanzan.
+const CARD_EXCERPT_MIN_CHARS = 280;
+
+function trimCardDescription(paragraphs: unknown): string[] {
+  if (!Array.isArray(paragraphs)) return [];
+  const kept: string[] = [];
+  let length = 0;
+  for (const paragraph of paragraphs) {
+    const text = String(paragraph || "");
+    kept.push(text);
+    length += text
+      .replace(/<[^>]*>/g, "")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim().length;
+    if (length >= CARD_EXCERPT_MIN_CHARS) break;
+  }
+  return kept;
+}
+
+function toCardLang(block: any) {
+  return {
+    name: block?.name || "",
+    subtitle: block?.subtitle || "",
+    category: block?.category ?? null,
+    description: trimCardDescription(block?.description),
+  };
+}
+
+function toCardView(post: any) {
+  return {
+    slug: post.slug,
+    site: post.site,
+    categories: post.categories,
+    featuredImage: post.featuredImage,
+    images: Array.isArray(post.images) ? post.images.slice(0, 1) : [],
+    website: post.website,
+    website_display: post.website_display,
+    reservationLink: post.reservationLink,
+    es: toCardLang(post.es),
+    en: toCardLang(post.en),
+  };
+}
+
 export async function GET(req: Request) {
   try {
     const siteId = await getCurrentSiteId(req);
@@ -204,6 +251,9 @@ export async function GET(req: Request) {
       console.log(`✅ [API /posts] Retornando ${mapped.length} posts para sitio ${siteId}`);
       if (mapped.length > 0) {
         console.log('   Primeros posts:', mapped.slice(0, 3).map(p => p.slug));
+      }
+      if (url.searchParams.get("view") === "card") {
+        return NextResponse.json(mapped.map(toCardView), { status: 200 });
       }
       return NextResponse.json(mapped, { status: 200 });
     }

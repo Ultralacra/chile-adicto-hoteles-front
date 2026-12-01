@@ -9,6 +9,25 @@ function getCmsBaseUrl() {
   return trimmed.replace(/\/+$/, "");
 }
 
+const PUBLIC_CACHE_CONTROL =
+  "public, max-age=0, s-maxage=60, stale-while-revalidate=300";
+
+// Votos y media dependen del usuario o cambian al instante: nunca se cachean.
+const CACHEABLE_PATH =
+  /^(posts(?!\/validate)(\/.*)?|categories|communes(\/.*)?|sliders(\/.*)?|slider-images|slider-destinations|restaurant-slider-mobile|imagenes-slider\/manifest|agenda-cultural)$/;
+
+function withPublicCache(req: Request, path: string, response: Response) {
+  if (req.method.toUpperCase() !== "GET" || response.status !== 200) return response;
+  if (req.headers.has("authorization")) return response;
+  const incoming = new URL(req.url);
+  if (incoming.searchParams.has("adminSite") || incoming.searchParams.has("nocache")) {
+    return response;
+  }
+  if (!CACHEABLE_PATH.test(path)) return response;
+  response.headers.set("Cache-Control", PUBLIC_CACHE_CONTROL);
+  return response;
+}
+
 async function proxyRequest(
   req: Request,
   ctx: { params: Promise<{ path?: string[] }> }
@@ -44,7 +63,8 @@ async function proxyRequest(
     const siteId = getEffectiveSiteId(previewSite);
     const localUrl = `/cms-api/${path.join("/")}${incoming.search}`;
 
-    return normalizeCmsResponse(upstream, localUrl, siteId);
+    const response = await normalizeCmsResponse(upstream, localUrl, siteId);
+    return withPublicCache(req, path.join("/"), response);
   } catch (err: any) {
     return Response.json(
       { error: "proxy_error", message: String(err?.message || err) },
